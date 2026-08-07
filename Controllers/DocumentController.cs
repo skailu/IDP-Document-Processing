@@ -1,0 +1,49 @@
+﻿using Microsoft.AspNetCore.Mvc;
+using IDP.DocumentProcessing.API.Models;
+using IDP.DocumentProcessing.API.Repositories;
+
+
+namespace IDP.DocumentProcessing.API.Controllers
+{
+
+    [ApiController]
+    [Route("api/document")]
+    public class DocumentController : ControllerBase
+    {
+
+        private readonly IDocumentRepository _repository;
+
+
+        public DocumentController(IDocumentRepository repository)
+        {
+            _repository = repository;
+        }
+
+
+
+        [HttpGet]
+        public async Task<IActionResult> GetDocuments()
+        {
+
+            var result = await _repository.GetDocuments();
+
+            return Ok(result);
+
+        }
+
+
+
+        [HttpPost]
+        public async Task<IActionResult> AddDocument(Document document)
+        {
+
+            await _repository.AddDocument(document);
+
+            return Ok("Document Saved");
+
+        }
+
+
+    }
+
+}
