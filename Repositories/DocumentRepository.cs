@@ -30,5 +30,32 @@ namespace IDP.DocumentProcessing.API.Repositories
             await _context.SaveChangesAsync();
         }
 
+        public async Task DeleteDocument(int id)
+        {
+            var document = await _context.Documents.FindAsync(id);
+            {
+                if (document != null)
+                {
+                    _context.Documents.Remove(document);
+                    await _context.SaveChangesAsync();
+                }
+            }
+        }
+
+        public async Task<Document?> UpdateDocument(int id)
+        {
+            var Document = await _context.Documents.FindAsync(id);
+            if(Document != null)
+            {
+
+               
+                    
+
+                await _context.SaveChangesAsync();
+            }
+
+            return Document;
+        }
+
     }
 }
